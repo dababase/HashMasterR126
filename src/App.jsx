@@ -77,12 +77,12 @@ function saveStatusLabel(status, lastSavedAt) {
 export default function App() {
   const [session, setSession] = useState(null);
   const [ready, setReady] = useState(false);
-  const [step, setStep] = useState('code');
+  // This site serves one event (config.js), so judges go straight to sign-in.
+  const [step, setStep] = useState('signin');
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const [codeInput, setCodeInput] = useState('');
   const [email, setEmail] = useState('');
   const [nameInput, setNameInput] = useState('');
 
@@ -144,14 +144,13 @@ export default function App() {
     setEventRow(ev);
     const { data: judge } = await supabase.from('judges').select('*').eq('user_id', s.user.id).maybeSingle();
     if (!judge) {
-      setStep(localStorage.getItem(PENDING) === EVENT_CODE ? 'name' : 'code');
+      setStep('name');
       setReady(true); return;
     }
     setNameInput(judge.display_name || '');
     const { data: enrollment } = await supabase.from('event_judges').select('*').eq('event_id', ev.id).eq('judge_id', judge.id).maybeSingle();
     if (!enrollment) {
-      if (localStorage.getItem(PENDING) === EVENT_CODE) { await enroll(ev, judge); }
-      else { setStep('code'); setReady(true); }
+      await enroll(ev, judge);
       return;
     }
     ejRef.current = enrollment;
@@ -275,7 +274,7 @@ export default function App() {
   async function signInGoogle() {
     setError('');
     const { error: e } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
-    if (e) setError('Google sign-in failed. Try email or guest.');
+    if (e) setError('Google sign-in failed. Try the email link instead.');
   }
   async function sendMagic() {
     setError(''); setInfo('');
@@ -286,21 +285,6 @@ export default function App() {
     setBusy(false);
     if (e) setError('Could not send the link. Check the address.'); else setInfo('Check your email for a sign-in link.');
   }
-  async function signInGuest() {
-    setError('');
-    const { error: e } = await supabase.auth.signInAnonymously();
-    if (e) setError('Guest sign-in is not enabled. Use email or Google.');
-  }
-
-  function submitCode() {
-    setError('');
-    const code = codeInput.trim().toUpperCase();
-    if (!code) return;
-    if (code !== EVENT_CODE) { setError('Code not recognized. Check with the organizer.'); return; }
-    localStorage.setItem(PENDING, EVENT_CODE);
-    if (session) bootstrap(session); else setStep('signin');
-  }
-
   async function submitName() {
     setError('');
     const nm = nameInput.trim();
@@ -341,16 +325,6 @@ export default function App() {
       <div className="logo-header">
         <img src="/hash-masters-logo.png" alt="Hash Masters Challenge" className="logo-header-img" />
       </div>
-      {step === 'code' && (<>
-        <div className="eyebrow">Blind Judging</div>
-        <h1>Enter event code</h1>
-        <p className="sub">Your organizer gave you a code to unlock scoring.</p>
-        <label>Event code</label>
-        <input type="text" value={codeInput} onChange={(e) => setCodeInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && submitCode()} placeholder="HASHMASTERR126" autoCapitalize="characters" />
-        <button className="btn primary" onClick={submitCode}>Continue</button>
-        {error && <div className="err">{error}</div>}
-      </>)}
-
       {step === 'signin' && (<>
         <div className="eyebrow">HASH MASTERS CHALLENGE</div>
         <h1>Sign in to score</h1>
@@ -360,8 +334,6 @@ export default function App() {
         <label>Email sign-in link</label>
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" />
         <button className="btn outline" onClick={sendMagic} disabled={busy}>{busy ? 'Sending…' : 'Email me a link'}</button>
-        <div className="divider">or</div>
-        <button className="btn ghost" onClick={signInGuest}>Continue as guest</button>
         {info && <div className="ok">{info}</div>}
         {error && <div className="err">{error}</div>}
       </>)}
