@@ -8,13 +8,13 @@ export const GUIDE = [
   { p: 'Thank you for being a Judge for Hash Masters Challenge.' },
   { p: 'These are the scoring instructions for the Preliminary Round.' },
   { p: 'Score your entries using a **10.0 scale**, with **1.0** being the lowest score and **10.0** being a perfect score.' },
-  { p: 'Feel free to reach out to me or Nick if you have any questions.' },
+  { p: 'Feel free to reach out to Sarah or Nick if you have any questions.' },
   { p: 'Be sure to keep notes if it’s helpful.' },
   { p: 'We strongly encourage you to write what you liked or didn’t like about an entry, especially if you think it could help them improve something in the future.' },
   { p: 'Please be courteous when writing your notes. You are more than welcome and strongly encouraged to share your honest opinions. But please also be mindful that someone put a lot of work and love into their entries, so don’t just shit on them without also offering some helpful advice on how they can also improve. This is a learning experience for everyone, and positive feedback coupled with honest opinions is how we learn and improve.' },
   { p: '**Make sure to score your entries to reflect the order of your favorites or winners.**' },
   { p: 'Final scoring will be based on everyone’s final order of competitors vs. their scores. As scoring can vary widely between judges, the ordering gives us a more accurate representation based on competitors’ placement.' },
-  { p: 'Make sure all scores are entered into the Dababase.App link by **6pm on December 11th**. Scoring will be closed at 6pm.' },
+  { p: 'Make sure all scores are entered into the Dababase.App link by **6pm PST on December 11th**. Scoring will be closed at 6pm PST.' },
 
   { h: 'Scoring Categories' },
   { ul: [

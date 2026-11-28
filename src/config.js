@@ -6,4 +6,4 @@ export const EVENT_CODE = 'HashMasterR126'
 // Shown before sign-in, while the event's own name and round (from the
 // database) haven't loaded yet.
 export const EVENT_LABEL = 'Hash Masters Challenge'
-export const ROUND_LABEL = 'Round 1'
+export const ROUND_LABEL = 'Preliminary Round'
