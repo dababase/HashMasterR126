@@ -133,3 +133,7 @@ textarea.admin-paste{min-height:120px;font-family:'Space Mono',monospace;font-si
 .entry-row-yield{display:block;font-family:'Space Mono',monospace;color:var(--amber-dim);font-size:11px;letter-spacing:.05em;margin-top:2px}
 .entry-yield{font-family:'Space Mono',monospace;color:var(--amber-dim);font-size:12px;letter-spacing:.05em;margin-top:4px}
 .round-badge{display:inline-block;border:1px solid var(--amber);color:var(--amber);background:var(--amber-bg);border-radius:999px;padding:4px 12px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 10px}
+/* Partly scored entry (some categories still blank): blue edge + blue count,
+   kept apart from amber (the accent) and red (ties). */
+.entry-row.partial{border-color:#3b82f6;box-shadow:inset 4px 0 0 #3b82f6}
+.entry-row.partial .entry-row-progress{color:#cfe1ff;background:#1d3a6b;border-radius:6px;padding:3px 8px;font-weight:700}
