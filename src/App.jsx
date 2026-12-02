@@ -132,11 +132,17 @@ function CategoryDescription({ text }) {
 }
 
 function SponsorFooter() {
+  // Left to right: Mendoja Farms (material sponsor), dababase, Hash Masters,
+  // then Dabdemonz, who made the background artwork, labelled "Artwork by".
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginTop: '32px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '14px', marginTop: '32px' }}>
+      <img src="/mendoja-farms.webp" alt="Mendoja Farms" style={{ height: '56px', width: 'auto', borderRadius: '4px' }} />
       <img src="/dababase-logo.webp" alt="dababase" style={{ height: '23.5px', width: 'auto', borderRadius: '8px' }} />
       <img src="/hash-masters-logo.png" alt="Hash Masters Challenge" style={{ height: '48px', width: 'auto' }} />
-      <img src="/mendoja-farms.webp" alt="Mendoja Farms" style={{ height: '56px', width: 'auto', borderRadius: '4px' }} />
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
+        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '9px', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--muted)' }}>Artwork by</span>
+        <img src="/dabdemonz.webp" alt="Dabdemonz" style={{ height: '40px', width: 'auto' }} />
+      </div>
     </div>
   );
 }
