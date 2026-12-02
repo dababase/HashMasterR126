@@ -136,6 +136,7 @@ function SponsorFooter() {
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginTop: '32px' }}>
       <img src="/dababase-logo.webp" alt="dababase" style={{ height: '23.5px', width: 'auto', borderRadius: '8px' }} />
       <img src="/hash-masters-logo.png" alt="Hash Masters Challenge" style={{ height: '48px', width: 'auto' }} />
+      <img src="/mendoja-farms.webp" alt="Mendoja Farms" style={{ height: '56px', width: 'auto', borderRadius: '4px' }} />
     </div>
   );
 }
